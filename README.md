@@ -4,6 +4,8 @@ A Python and machine-learning project that classifies emails as **spam** or **ha
 
 ## Spam Checker Web App
 
+**[Try the live demo](https://spam-email-classification-dyld.onrender.com/)** (free hosting, so it can take about a minute to wake up).
+
 ![Spam Checker](screenshot.png)
 
 Paste an email to see whether the model thinks it is spam, and which words pushed it that way.
