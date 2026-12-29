@@ -21,7 +21,7 @@ python app.py
 
 - A linear SVM with TF-IDF features gives the score.
 - Red words push towards spam, green towards ham.
-- Simple rules flag requests for money, urgency and login details.
+- Simple rules flag requests for money, urgency, login details, links and excessive punctuation.
 
 ### Keeping link and email tokens
 
