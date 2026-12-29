@@ -6,7 +6,7 @@ from nltk.corpus import stopwords
 nltk.download("punkt_tab")
 nltk.download("stopwords")
 stop_words = set(stopwords.words("english"))
-model = joblib.load("optimized_svm_gridsearch.pkl")
+model = joblib.load("svm_fixed_tokens.pkl")
 
 RULES = {
     "asks for money": r"wire transfer|gift card|bank details|payment",
@@ -16,11 +16,11 @@ RULES = {
 
 def clean_text(text):
     text = html.unescape(text.lower())
-    text = re.sub(r'\[[^\]]*\]\(mailto:[^)]+\)', ' EMAILTOKEN ', text)
+    text = re.sub(r'\[[^\]]*\]\(mailto:[^)]+\)', ' emailtoken ', text)
     text = re.sub(r'mailto:', ' ', text)
     text = re.sub(r'<[^>]+>', ' ', text)
-    text = re.sub(r'https?://\S+|www\.\S+', ' URLTOKEN ', text)
-    text = re.sub(r'\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b', ' EMAILTOKEN ', text)
+    text = re.sub(r'https?://\S+|www\.\S+', ' urltoken ', text)
+    text = re.sub(r'\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b', ' emailtoken ', text)
     text = re.sub(r'[^a-z0-9\s]', ' ', text)
     return re.sub(r'\s+', ' ', text).strip()
 
