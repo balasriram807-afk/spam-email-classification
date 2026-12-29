@@ -6,7 +6,7 @@ A Python and machine-learning project that classifies emails as **spam** or **ha
 
 Open the notebook in Google Colab:
 
-[**NLP_LAB_(PS_03) (1).ipynb**](NLP_LAB_%28PS_03%29%20%281%29.ipynb)
+[**Spam_Email_Classification.ipynb**](Spam_Email_Classification.ipynb)
 
 ## Dataset
 
@@ -83,7 +83,7 @@ Depending on the notebook stages run, generated artifacts include:
 
 ## Repository Contents
 
-- `NLP_LAB_(PS_03) (1).ipynb` — complete project notebook
+- `Spam_Email_Classification.ipynb` — complete project notebook
 
 ## Disclaimer
 
