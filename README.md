@@ -88,3 +88,11 @@ Depending on the notebook stages run, generated artifacts include:
 ## Disclaimer
 
 This repository contains the notebook, not the SpamAssassin dataset archives or generated model/data files. Results depend on the dataset files and the execution environment used.
+
+---
+
+## Ownership
+
+© 2026 **BALA SRI RAM S.** ([balasriram807-afk](https://github.com/balasriram807-afk)). All rights reserved.
+
+This is the original repository. The work may not be copied, redistributed, or submitted as someone else's without written permission. See [LICENSE](LICENSE).
