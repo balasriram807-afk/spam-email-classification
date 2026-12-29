@@ -2,6 +2,31 @@
 
 A Python and machine-learning project that classifies emails as **spam** or **ham (legitimate email)** using the SpamAssassin email corpus. The notebook walks through dataset preparation, text preprocessing, traditional machine-learning models, an LSTM deep-learning model, model evaluation, and SVM hyperparameter tuning.
 
+## Spam Checker Web App
+
+![Spam Checker](screenshot.png)
+
+Paste an email to see whether the model thinks it is spam, and which words pushed it that way.
+
+### Run it
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+### How it works
+
+- A linear SVM with TF-IDF features gives the score.
+- Red words push towards spam, green towards ham.
+- Simple rules flag requests for money, urgency and login details.
+
+### Limitations
+
+- The model learned from the old SpamAssassin corpus, so it can miss modern targeted scams.
+- A score close to 0 is shown as "NOT SURE".
+- The warning rules are hints and can be wrong.
+
 ## Project Notebook
 
 Open the notebook in Google Colab:
@@ -84,10 +109,14 @@ Depending on the notebook stages run, generated artifacts include:
 ## Repository Contents
 
 - `Spam_Email_Classification.ipynb` — complete project notebook
+- `app.py` — spam checker web app
+- `optimized_svm_gridsearch.pkl` — trained model used by the app
+- `requirements.txt` — packages needed to run the app
+- `screenshot.png` — picture of the app
 
 ## Disclaimer
 
-This repository contains the notebook, not the SpamAssassin dataset archives or generated model/data files. Results depend on the dataset files and the execution environment used.
+This repository includes the trained model used by the web app, but not the SpamAssassin dataset archives or the other generated model/data files. Results depend on the dataset files and the execution environment used.
 
 ---
 
