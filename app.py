@@ -78,6 +78,16 @@ def panel(kind, title, note, score=None, chips=(), body=""):
 
 EMPTY = panel("unsure", "WAITING", "Paste an email or load an example")
 
+def sender_mismatch(sender, text):
+    if "@" not in sender:
+        return False
+    domain = sender.split("@")[-1].strip(" >").lower()
+    for host in re.findall(r"https?://([^/\s:?#]+)", text, re.IGNORECASE):
+        host = host.lower().rstrip(".")
+        if not (host == domain or host.endswith("." + domain) or domain.endswith("." + host)):
+            return True
+    return False
+
 def classify(sender, subject, body):
     text = f"{subject} {body}".strip()          # the model was trained on subject + body
     if not text:
@@ -90,7 +100,12 @@ def classify(sender, subject, body):
     else:
         kind, title, note = "safe", "SAFE", "Looks like a normal email"
     shown = highlight(f"{subject}\n\n{body}".strip(), dict(parts))
-    html_out = panel(kind, title, note, score, signals(f"{sender} {text}"), shown)
+    chips = signals(f"{sender} {text}")
+    if sender_mismatch(sender, text):
+        chips.append("Link does not match sender")
+        if kind == "safe":
+            kind, title, note = "unsure", "CHECK", "Wording looks normal, but check the link."
+    html_out = panel(kind, title, note, score, chips, shown)
     return html_out, [[w, round(e, 2)] for w, e in parts[:8]]
 
 def card(title, text):
