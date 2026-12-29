@@ -21,6 +21,18 @@ python app.py
 - Red words push towards spam, green towards ham.
 - Simple rules flag requests for money, urgency and login details.
 
+### Keeping link and email tokens
+
+The first version of the text cleaning removed the `URLTOKEN` and `EMAILTOKEN` markers it had just added. The app's model was retrained with lowercase markers so they are kept. The notebook still shows the first version.
+
+| Spam score on the test set | Before | After |
+|---|---|---|
+| Precision | 0.9875 | 0.9874 |
+| Recall | 0.9895 | 0.9874 |
+| F1 | 0.9885 | 0.9874 |
+
+The difference is one spam email out of 478, so the fix did not improve the score.
+
 ### Limitations
 
 - The model learned from the old SpamAssassin corpus, so it can miss modern targeted scams.
@@ -110,7 +122,8 @@ Depending on the notebook stages run, generated artifacts include:
 
 - `Spam_Email_Classification.ipynb` — complete project notebook
 - `app.py` — spam checker web app
-- `optimized_svm_gridsearch.pkl` — trained model used by the app
+- `svm_fixed_tokens.pkl` — trained model used by the app
+- `optimized_svm_gridsearch.pkl` — earlier model, kept for comparison
 - `requirements.txt` — packages needed to run the app
 - `screenshot.png` — picture of the app
 
