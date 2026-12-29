@@ -22,6 +22,7 @@ python app.py
 - A linear SVM with TF-IDF features gives the score.
 - Red words push towards spam, green towards ham.
 - Simple rules flag requests for money, urgency, login details, links and excessive punctuation.
+- If a link's domain does not match the sender, the app warns you, and an email the model rated safe is marked "CHECK". The model judges wording only, so this rule covers one of its blind spots. Genuine newsletters can trigger it too.
 
 ### Keeping link and email tokens
 
